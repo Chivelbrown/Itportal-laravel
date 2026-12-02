@@ -1,59 +1,71 @@
-<x-layouts::auth :title="__('Log in')">
-    <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Log in to your account')" :description="__('Enter your email and password below to log in')" />
+@extends('layouts.public')
 
-        <!-- Session Status -->
-        <x-auth-session-status class="text-center" :status="session('status')" />
+@section('title', 'Staff Login — UCC IT Portal')
 
-        <x-passkey-verify />
+@section('content')
+    <div class="card" style="max-width: 440px; margin: 2rem auto;">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+            <h1 style="margin: 0 0 0.35rem 0; color: #0f294a; font-size: 1.5rem;">Staff Portal Login</h1>
+            <p style="margin: 0; color: #64748b; font-size: 0.95rem;">
+                Sign in with your administrator credentials to manage the department portal.
+            </p>
+        </div>
 
-        <form method="POST" action="{{ route('login.store') }}" class="flex flex-col gap-6">
+        @if (session('status'))
+            <div class="alert-success">
+                {{ session('status') }}
+            </div>
+        @endif
+
+        @if ($errors->any())
+            <div style="background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 0.85rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-size: 0.9rem;">
+                @foreach ($errors->all() as $error)
+                    <p style="margin: 0.2rem 0;">{{ $error }}</p>
+                @endforeach
+            </div>
+        @endif
+
+        <form method="POST" action="{{ route('login.store') }}">
             @csrf
 
-            <!-- Email Address -->
-            <flux:input
-                name="email"
-                :label="__('Email address')"
-                :value="old('email')"
-                type="email"
-                required
-                autofocus
-                autocomplete="email"
-                placeholder="email@example.com"
-            />
-
-            <!-- Password -->
-            <div class="relative">
-                <flux:input
-                    name="password"
-                    :label="__('Password')"
-                    type="password"
-                    required
-                    autocomplete="current-password"
-                    :placeholder="__('Password')"
-                    viewable
-                />
-
-                @if (Route::has('password.request'))
-                    <flux:link class="absolute top-0 text-sm end-0" :href="route('password.request')" wire:navigate>
-                        {{ __('Forgot your password?') }}
-                    </flux:link>
-                @endif
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input id="email"
+                       name="email"
+                       type="email"
+                       value="{{ old('email') }}"
+                       required
+                       autofocus
+                       autocomplete="email"
+                       placeholder="admin@itportal.com">
             </div>
 
-            <!-- Remember Me -->
-            <flux:checkbox name="remember" :label="__('Remember me')" :checked="old('remember')" />
-
-            <div class="flex items-center justify-end">
-                <flux:button variant="primary" type="submit" class="w-full" data-test="login-button">
-                    {{ __('Log in') }}
-                </flux:button>
+            <div class="form-group">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <label for="password">Password</label>
+                    @if (Route::has('password.request'))
+                        <a href="{{ route('password.request') }}" style="font-size: 0.85rem; color: #0d9488; text-decoration: none;">
+                            Forgot password?
+                        </a>
+                    @endif
+                </div>
+                <input id="password"
+                       name="password"
+                       type="password"
+                       required
+                       autocomplete="current-password"
+                       placeholder="Enter your password">
             </div>
+
+            <div style="margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                <input id="remember" name="remember" type="checkbox" {{ old('remember') ? 'checked' : '' }} style="width: auto;">
+                <label for="remember" style="margin: 0; font-weight: normal; color: #475569;">Remember me</label>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; text-align: center; padding: 0.75rem;">
+                Log In to Admin Area
+            </button>
         </form>
-
-        <div class="space-x-1 text-sm text-center rtl:space-x-reverse text-zinc-600 dark:text-zinc-400">
-            <span>{{ __('Don\'t have an account?') }}</span>
-            <flux:link :href="route('register')" wire:navigate>{{ __('Sign up') }}</flux:link>
-        </div>
     </div>
-</x-layouts::auth>
+@endsection
+
