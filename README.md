@@ -1,7 +1,7 @@
 # UCC IT Department Portal — Phase 2 (Laravel PWA)
 
 ## Team Information
-* **Duo Number:** [Enter Duo Number]
+* **Duo Number:** [9]
 * **Member 1:** Chivel Brown (ID: 20255908)
 * **Member 2:** Howard Cameron (ID: 20232617)
 
